@@ -1,4 +1,4 @@
-// What a toolbar button does: run a command, or show and hide a panel.
+// What a toolbar button does: run a command, show and hide a panel, or switch a stack.
 import { layout, run } from "herdr";
 
 export function find(node, id) {
@@ -18,6 +18,12 @@ function shown(button, root) {
 }
 
 export function isActive(action, root = layout()) {
+  if (action?.type === "stack") {
+    const stack = find(root, action.stack);
+    const container = action.container ? find(root, action.container) : null;
+    const containerShown = !action.container || Boolean(container && !container.hidden);
+    return Boolean(containerShown && stack?.active === action.target);
+  }
   if (action?.type !== "panel") return false;
   const panel = find(root, action.container);
   const stack = find(root, action.stack);
@@ -46,8 +52,26 @@ function togglePanel(action) {
   return run("layout.show", { id: action.container });
 }
 
+function toggleStack(action) {
+  const root = layout();
+  const stack = find(root, action.stack);
+  if (!stack?.children?.some((child) => child.id === action.target))
+    throw Error("Stack action references a missing stack or child");
+  if (action.otherwise && !stack.children.some((child) => child.id === action.otherwise))
+    throw Error("Stack action references a missing fallback child");
+  if (action.container) {
+    const container = find(root, action.container);
+    if (!container) throw Error("Stack action references a missing container");
+    run("layout.show", { id: action.container });
+  }
+  if (isActive(action, root) && action.otherwise)
+    return run("layout.select", { stack: action.stack, child: action.otherwise });
+  return run("layout.select", { stack: action.stack, child: action.target });
+}
+
 export function execute(action) {
   if (action?.type === "panel") return togglePanel(action);
+  if (action?.type === "stack") return toggleStack(action);
   if (action?.type === "command") {
     if (typeof action.name !== "string" || !action.name) throw Error("Command name is required");
     return run(action.name, action.args ?? {});

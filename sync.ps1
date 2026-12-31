@@ -11,6 +11,7 @@ $mods = @(
   "branch-pr",
   "branch-issue",
   "estro-board",
+  "estro-sidebar-tabs",
   "estro-usage",
   "estro-status"
 )

@@ -22,14 +22,41 @@
           "window_drag": true
         },
         {
-          "id": "sidebar-lists",
+          "id": "sidebar-tabs",
           "type": "block",
           "content": {
-            "mod": "better-sidebar",
-            "props": {
-              "view": "lists"
-            }
+            "mod": "estro-sidebar-tabs"
           },
+          "size": {
+            "px": 36
+          }
+        },
+        {
+          "id": "sidebar-body",
+          "type": "stack",
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "content": {
+                "mod": "better-sidebar",
+                "props": {
+                  "view": "lists"
+                }
+              }
+            },
+            {
+              "id": "changes",
+              "type": "block",
+              "content": {
+                "mod": "better-changes",
+                "props": {
+                  "framed": false
+                }
+              }
+            }
+          ],
+          "active": "spaces",
           "min": 90
         },
         {
@@ -89,18 +116,6 @@
                       }
                     },
                     {
-                      "id": "changes",
-                      "label": "Changes",
-                      "icon": "changes",
-                      "group": "panels",
-                      "action": {
-                        "type": "panel",
-                        "container": "panel",
-                        "stack": "panel-body",
-                        "target": "changes"
-                      }
-                    },
-                    {
                       "id": "prs",
                       "label": "PRs",
                       "icon": "mods/branch-pr/icons/pull-request.svg",
@@ -113,18 +128,6 @@
                       }
                     },
                     {
-                      "id": "issues",
-                      "label": "Issues",
-                      "icon": "mods/branch-issue/icons/issue.svg",
-                      "group": "panels",
-                      "action": {
-                        "type": "panel",
-                        "container": "panel",
-                        "stack": "panel-body",
-                        "target": "linear-issues"
-                      }
-                    },
-                    {
                       "id": "board",
                       "label": "Board",
                       "icon": "mods/estro-board/icons/board.svg",
@@ -134,18 +137,6 @@
                         "container": "panel",
                         "stack": "panel-body",
                         "target": "board"
-                      }
-                    },
-                    {
-                      "id": "usage",
-                      "label": "Usage",
-                      "icon": "mods/estro-usage/icons/usage.svg",
-                      "group": "panels",
-                      "action": {
-                        "type": "panel",
-                        "container": "panel",
-                        "stack": "panel-body",
-                        "target": "usage"
                       }
                     }
                   ]
@@ -220,24 +211,10 @@
                       }
                     },
                     {
-                      "id": "changes",
-                      "type": "block",
-                      "content": {
-                        "mod": "better-changes"
-                      }
-                    },
-                    {
                       "id": "pull-requests",
                       "type": "block",
                       "content": {
                         "mod": "branch-pr"
-                      }
-                    },
-                    {
-                      "id": "linear-issues",
-                      "type": "block",
-                      "content": {
-                        "mod": "branch-issue"
                       }
                     },
                     {
@@ -246,16 +223,9 @@
                       "content": {
                         "mod": "estro-board"
                       }
-                    },
-                    {
-                      "id": "usage",
-                      "type": "block",
-                      "content": {
-                        "mod": "estro-usage"
-                      }
                     }
                   ],
-                  "active": "changes"
+                  "active": "files"
                 }
               ],
               "size": {
@@ -272,7 +242,7 @@
           "id": "status",
           "type": "block",
           "content": {
-            "mod": "estro-status"
+            "mod": "workspace-status"
           },
           "size": {
             "px": 28

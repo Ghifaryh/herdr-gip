@@ -1,7 +1,7 @@
 // The sidebar: its tabs, options menu, file groups and commit views.
 import { div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { theme, shared, setShared } from "herdr";
+import { theme, shared, setShared, props } from "herdr";
 import { fileTree, timeAgo } from "../git/model.js";
 import {
   TEXT,
@@ -72,7 +72,7 @@ export const sidebarMethods = {
     if (this.mode === "panel-key") return div();
     if (this.mode === "pane-header") return this.renderPaneHeader();
     if (this.mode === "diff") return this.renderDiff();
-    return Panel({ id: "better-changes" })
+    return Panel({ id: "better-changes", framed: (props() ?? {}).framed !== false })
       .child(this.renderHeader())
       .child(
         this.tab === "commit"
