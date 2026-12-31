@@ -2,3 +2,11 @@ __pycache__/
 *.pyc
 gpui-kit.d.ts
 jsconfig.json
+.env
+.env.*
+*.pem
+*.key
+auth.json
+auth.dpapi
+api_key
+

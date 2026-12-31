@@ -5,7 +5,7 @@
 
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { appHome, checking, exec, machines, readTextFile, theme } from "herdr";
+import { appHome, checking, exec, machines, readTextFile, setShared, theme } from "herdr";
 
 function money(value) {
   const n = Number(value);
@@ -131,8 +131,10 @@ export default class Usage extends View {
         }
         this.data = {
           updated: groups.find((group) => group.updated)?.updated || null,
+          at: Date.now(),
           groups,
         };
+        setShared("estro-usage", this.data);
         this.error = groups.every((group) => group.error) ? groups[0].error : null;
       } catch (err) {
         this.error = err?.message || "Usage could not be read";

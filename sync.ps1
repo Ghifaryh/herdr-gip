@@ -11,7 +11,8 @@ $mods = @(
   "branch-pr",
   "branch-issue",
   "estro-board",
-  "estro-usage"
+  "estro-usage",
+  "estro-status"
 )
 
 New-Item -ItemType Directory -Force -Path (Join-Path $dst "layouts"), (Join-Path $dst "mods") | Out-Null
