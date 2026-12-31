@@ -1,0 +1,6 @@
+{
+  "accounts": [
+    { "id": "cursor", "kind": "cursor", "label": "Cursor" },
+    { "id": "deepseek", "kind": "deepseek", "label": "DeepSeek" }
+  ]
+}
